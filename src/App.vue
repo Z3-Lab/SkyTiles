@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
+import logoUrl from '../docs/assets/skytiles-logo.svg'
 import { version } from '../package.json'
 import { api, message } from './api'
 import type { Config, LibraryInfo, Photo, PhotoReference, Stats } from './types'
@@ -222,14 +223,14 @@ onUnmounted(() => {
 
 <template>
   <div v-if="stopped" class="stopped">
-    <div class="brand-mark">S</div>
+    <img :src="logoUrl" class="brand-mark" width="180" height="68" alt="" />
     <h1>SkyTiles 已退出</h1>
     <p>数据已保留。下次打开司图即可继续浏览。</p>
   </div>
   <div v-else class="workspace">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark">S</span>
+        <img :src="logoUrl" class="brand-mark" width="180" height="68" alt="" />
         <div>
           <strong>
             SkyTiles

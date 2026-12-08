@@ -121,16 +121,10 @@ small {
   gap: 12px;
 }
 .brand-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 44px;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  background: var(--accent);
-  color: #093c39;
-  font-size: 26px;
-  font-weight: 700;
+  display: block;
+  flex: none;
+  width: 72px;
+  height: auto;
 }
 .brand strong {
   font-size: 20px;
@@ -1023,6 +1017,9 @@ h1 span {
   justify-content: center;
   gap: 20px;
 }
+.stopped .brand-mark {
+  width: 108px;
+}
 .stopped p {
   font-size: 13px;
   color: var(--muted);
@@ -1088,9 +1085,7 @@ h1 span {
     display: none;
   }
   .brand-mark {
-    width: 32px;
-    height: 36px;
-    font-size: 22px;
+    width: 48px;
   }
   .top-actions {
     gap: 2px;

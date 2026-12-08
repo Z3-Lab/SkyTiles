@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/skytiles-logo.svg" width="76" alt="SkyTiles logo">
+  <img src="docs/assets/skytiles-logo.svg" width="144" alt="SkyTiles logo">
 </p>
 
 <h1 align="center">SkyTiles · 司图</h1>

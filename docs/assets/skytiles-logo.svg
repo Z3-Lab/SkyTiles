@@ -1,5 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 96" role="img" aria-labelledby="title">
-  <title id="title">SkyTiles</title>
-  <path fill="#50dfc1" d="M44 0 88 24v48L44 96 0 72V24z"/>
-  <text x="44" y="66" text-anchor="middle" font-family="system-ui, sans-serif" font-size="58" font-weight="700" fill="#093c39">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 68" role="img" aria-labelledby="title-final">
+  <title id="title-final">SkyTiles · 司图 Logo</title>
+  <defs>
+    <linearGradient id="st-ltr" x1="12" y1="34" x2="168" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#093c39"/>
+      <stop offset="50%" stop-color="#178879"/>
+      <stop offset="100%" stop-color="#50dfc1"/>
+    </linearGradient>
+  </defs>
+
+  <g fill="url(#st-ltr)">
+    <!-- Compressed, steep-forward (~34 deg) aerodynamic 'S' -->
+    <path d="M44 12 H96 L90 21 H49 L44 30 H78 C84 30 86 33 84 38 L78 50 C76 54 72 56 66 56 H12 L18 47 H62 L67 38 H33 C27 38 25 35 27 30 L33 18 C35 14 39 12 44 12 Z"/>
+
+    <!-- Matching swept-wing 'T' -->
+    <path d="M104 12 H168 L162 21 H137 L113 56 H98 L122 21 H98 Z"/>
+  </g>
 </svg>
