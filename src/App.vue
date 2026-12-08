@@ -198,7 +198,7 @@ async function saveSettings() {
 }
 
 async function shutdown() {
-  if (!window.confirm('退出 SkyTiles 本地服务？数据会保留，双击 EXE 可重新打开。')) return
+  if (!window.confirm('退出 SkyTiles 本地服务？数据会保留，下次打开 SkyTiles 即可继续使用。')) return
   try {
     await api.shutdown()
     stopped.value = true

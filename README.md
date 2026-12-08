@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | Windows 10/11 · 64 位 | [SkyTiles.exe](https://github.com/Z3-Lab/SkyTiles/releases/latest/download/SkyTiles.exe) | 双击 EXE |
 | macOS · Apple 芯片 / Intel | [Apple 芯片 ZIP](https://github.com/Z3-Lab/SkyTiles/releases/latest/download/SkyTiles-macos-arm64.zip) · [Intel ZIP](https://github.com/Z3-Lab/SkyTiles/releases/latest/download/SkyTiles-macos-x86_64.zip) | 解压后打开 SkyTiles.app |
-| Linux · x86-64 | [Linux 压缩包](https://github.com/Z3-Lab/SkyTiles/releases/latest/download/SkyTiles-linux-x86_64.tar.gz) | 解压后运行目录内的 ./SkyTiles |
+| Linux · x86-64 | [Linux 压缩包](https://github.com/Z3-Lab/SkyTiles/releases/latest/download/SkyTiles-linux-x86_64.tar.gz) | 解压后运行 `./SkyTiles`，或用 `./install-desktop.sh` 添加应用菜单图标 |
 
 ## 开始使用
 

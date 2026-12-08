@@ -14,7 +14,7 @@
 | --- | --- | --- |
 | Windows 10/11 · 64-bit | [SkyTiles.exe](https://github.com/Z3-Lab/SkyTiles/releases/latest/download/SkyTiles.exe) | Double-click the EXE |
 | macOS · Apple silicon / Intel | [Apple silicon ZIP](https://github.com/Z3-Lab/SkyTiles/releases/latest/download/SkyTiles-macos-arm64.zip) · [Intel ZIP](https://github.com/Z3-Lab/SkyTiles/releases/latest/download/SkyTiles-macos-x86_64.zip) | Unzip and open SkyTiles.app |
-| Linux · x86-64 | [Linux archive](https://github.com/Z3-Lab/SkyTiles/releases/latest/download/SkyTiles-linux-x86_64.tar.gz) | Extract and run ./SkyTiles |
+| Linux · x86-64 | [Linux archive](https://github.com/Z3-Lab/SkyTiles/releases/latest/download/SkyTiles-linux-x86_64.tar.gz) | Extract and run `./SkyTiles`, or use `./install-desktop.sh` to add the app icon to your menu |
 
 ## Get started
 

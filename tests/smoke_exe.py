@@ -1,10 +1,14 @@
 """Exercise the distributed desktop package from a temporary Chinese path."""
 import hashlib
+from io import BytesIO
 import json
 import os
 import platform
 from pathlib import Path
+import plistlib
+import re
 import shutil
+import struct
 import subprocess
 import sys
 import tarfile
@@ -12,6 +16,7 @@ import tempfile
 import time
 
 import httpx
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -19,6 +24,51 @@ from test_app import image_bytes
 from backend.spatial import cartesian
 
 HEADERS = {"X-SkyTiles-Client": "1"}
+BRAND_ASSETS = ROOT / "docs" / "assets"
+
+
+def check_windows_icon(executable):
+    import pefile
+
+    with pefile.PE(str(executable), fast_load=True) as pe:
+        pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_RESOURCE"]])
+        resources = {entry.id: entry.directory.entries for entry in pe.DIRECTORY_ENTRY_RESOURCE.entries}
+
+        def resource_bytes(entry):
+            data = entry.directory.entries[0].data.struct
+            return pe.get_data(data.OffsetToData, data.Size)
+
+        group, = resources[pefile.RESOURCE_TYPE["RT_GROUP_ICON"]]
+        header = resource_bytes(group)
+        frames = list(struct.iter_unpack("<BBBBHHIH", header[6:]))
+        assert {frame[0] or 256 for frame in frames} == {16, 24, 32, 48, 64, 128, 256}
+        icon_id = next(frame[-1] for frame in frames if frame[:2] == (0, 0))
+        resource = next(entry for entry in resources[pefile.RESOURCE_TYPE["RT_ICON"]] if entry.id == icon_id)
+        with Image.open(BytesIO(resource_bytes(resource))) as embedded, Image.open(BRAND_ASSETS / "skytiles-icon.png") as source:
+            assert embedded.convert("RGBA").tobytes() == source.resize((256, 256), Image.Resampling.LANCZOS).tobytes()
+
+
+def check_macos_icon(bundle):
+    with (bundle / "Info.plist").open("rb") as info:
+        name = plistlib.load(info)["CFBundleIconFile"]
+    icon = bundle / "Resources" / name
+    if not icon.suffix:
+        icon = icon.with_suffix(".icns")
+    with Image.open(icon) as embedded, Image.open(BRAND_ASSETS / "skytiles-icon.png") as source:
+        assert embedded.size == source.size
+        assert embedded.convert("RGBA").tobytes() == source.tobytes()
+
+
+def check_linux_icon(package, data_home):
+    original = (BRAND_ASSETS / "skytiles-logo.svg").read_bytes()
+    assert (package / "skytiles.svg").read_bytes() == original
+    subprocess.run([str(package / "install-desktop.sh")], check=True,
+                   env={**os.environ, "XDG_DATA_HOME": str(data_home)})
+    app_id = "io.github.z3lab.skytiles"
+    desktop_entry = data_home / "applications" / f"{app_id}.desktop"
+    assert f"Icon={app_id}" in desktop_entry.read_text(encoding="utf-8").splitlines()
+    assert (data_home / "icons/hicolor/scalable/apps" / f"{app_id}.svg").read_bytes() == original
+    assert os.access(data_home / app_id / "SkyTiles", os.X_OK)
 
 
 def wait_job(client, job_id):
@@ -44,6 +94,7 @@ def main():
         if sys.platform == "win32":
             executable = folder / "SkyTiles.exe"
             shutil.copyfile(release / "SkyTiles.exe", executable)
+            check_windows_icon(executable)
             data = folder / "data"
             system_root = env.get("SystemRoot", env.get("SYSTEMROOT", r"C:Windows"))
             env["PATH"] = os.pathsep.join([str(Path(system_root) / "System32"), system_root])
@@ -52,6 +103,7 @@ def main():
             artifact = release / f"SkyTiles-macos-{platform.machine()}.zip"
             subprocess.run(["/usr/bin/ditto", "-x", "-k", str(artifact), str(folder)], check=True)
             executable = folder / "SkyTiles.app/Contents/MacOS/SkyTiles"
+            check_macos_icon(executable.parent.parent)
             env.update(HOME=str(folder), PATH="")
             data = folder / "Library/Application Support/SkyTiles"
         else:
@@ -59,6 +111,7 @@ def main():
             with tarfile.open(artifact) as archive:
                 archive.extractall(folder, filter="data")
             executable = folder / "SkyTiles/SkyTiles"
+            check_linux_icon(executable.parent, folder / "用户 菜单")
             env.update(XDG_DATA_HOME=str(folder / "xdg"), PATH="")
             data = folder / "xdg/skytiles"
         version = json.loads((ROOT / "package.json").read_text(encoding="utf-8"))["version"]
@@ -107,8 +160,12 @@ def main():
 
         try:
             start()
-            assert client.get("/").status_code == 200
-            assert "SkyTiles" in client.get("/").text
+            page = client.get("/")
+            assert page.status_code == 200 and "SkyTiles" in page.text
+            favicon = re.search(r'<link\b[^>]*\brel="icon"[^>]*\bhref="([^"]+)"', page.text)
+            assert favicon, page.text
+            response = client.get(favicon[1])
+            assert response.status_code == 200 and response.content == (BRAND_ASSETS / "skytiles-logo.svg").read_bytes()
             assert client.get("/cesium/Cesium.js").status_code == 200
             assert Path(client.get("/api/config").json()["dataDir"]) == data
             assert client.get("/api/health").json()["version"] == version

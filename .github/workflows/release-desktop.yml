@@ -72,10 +72,12 @@ jobs:
         shell: bash
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q xvfb xdotool
+          sudo apt-get install -y -q desktop-file-utils xvfb xdotool
           temporary=$(mktemp -d)
           tar -xzf release/SkyTiles-linux-x86_64.tar.gz -C "$temporary"
           cd "$temporary/SkyTiles"
+          XDG_DATA_HOME="$temporary/菜单 data" ./install-desktop.sh
+          desktop-file-validate "$temporary/菜单 data/applications/io.github.z3lab.skytiles.desktop"
           timeout 40s xvfb-run -a bash -e -c '
             ./SkyTiles --picker folder --initial-directory "$PWD" > picker.json &
             picker=$!
@@ -120,6 +122,9 @@ jobs:
           cd release
           sha256sum SkyTiles.exe SkyTiles-macos-arm64.zip SkyTiles-macos-x86_64.zip SkyTiles-linux-x86_64.tar.gz > SHA256SUMS.txt
           cat > notes.md <<'NOTES'
+          新版透明渐变 ST 标志已用于应用界面和各平台桌面图标。
+          The new transparent gradient ST logo is now used in the app and its desktop icons.
+
           从 Assets 选择当前系统的附件。Choose the release asset for your system.
 
           | 系统 / Platform | 下载 / Asset |
@@ -129,9 +134,9 @@ jobs:
           | macOS · Intel | SkyTiles-macos-x86_64.zip |
           | Linux x86-64 | SkyTiles-linux-x86_64.tar.gz |
 
-          Windows 双击 EXE。macOS 解压后打开 SkyTiles.app，本版尚未通过 Apple 公证。Linux 解压后运行目录内的 ./SkyTiles。
+          Windows 双击 EXE。macOS 解压后打开 SkyTiles.app，本版尚未通过 Apple 公证。Linux 解压后运行 `./SkyTiles`，或用 `./install-desktop.sh` 添加应用菜单图标。
 
-          Run the EXE on Windows. On macOS, unzip and open SkyTiles.app. This build has not been notarized. On Linux, extract the archive and run ./SkyTiles.
+          Run the EXE on Windows. On macOS, unzip and open SkyTiles.app. This build has not been notarized. On Linux, extract the archive and run `./SkyTiles`, or use `./install-desktop.sh` to add the app icon to your menu.
 
           [使用手册](https://github.com/Z3-Lab/SkyTiles/blob/main/docs/GUIDE.md) · [English guide](https://github.com/Z3-Lab/SkyTiles/blob/main/docs/GUIDE.en.md)
           NOTES

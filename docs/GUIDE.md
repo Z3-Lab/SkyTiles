@@ -8,7 +8,7 @@
 
 - **Windows 10/11（64 位）** · 将 SkyTiles.exe 放到可写文件夹并双击。
 - **macOS** · 根据 Mac 的芯片选择 Apple 芯片包（arm64）或 Intel 包（x86_64），解压后打开 SkyTiles.app。两个包的构建环境均为 macOS 15。当前包尚未通过 Apple 公证。若系统阻止打开，请先核对下载来源与 Release 中的 SHA-256。Apple 说明见 [在 Mac 上安全地打开应用](https://support.apple.com/zh-cn/102445)。
-- **Linux（x86-64）** · 解压后在 SkyTiles 目录运行 ./SkyTiles。构建环境为 Ubuntu 22.04。运行需要桌面环境和浏览器。文件选择窗口使用 X11 或 XWayland，也可以手动填写文件夹的完整路径。
+- **Linux（x86-64）** · 解压后在 SkyTiles 目录运行 `./SkyTiles`。也可以运行 `./install-desktop.sh`，然后从当前用户的应用菜单点击司图图标启动。构建环境为 Ubuntu 22.04。运行需要桌面环境和浏览器。文件选择窗口使用 X11 或 XWayland，也可以手动填写文件夹的完整路径。
 
 程序会在默认浏览器打开。点击「导入影像」选择照片或文件夹。关闭浏览器标签页后服务仍在运行，使用司图界面的「退出」停止服务。
 

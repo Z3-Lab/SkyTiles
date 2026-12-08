@@ -10,7 +10,7 @@ Download the package for your system from [GitHub Releases](https://github.com/Z
 
 - **Windows 10/11, 64-bit** · Save SkyTiles.exe in a writable folder and double-click it.
 - **macOS** · Choose the Apple silicon (arm64) or Intel (x86_64) ZIP, then unzip and open SkyTiles.app. Both packages are built on macOS 15. They have not been notarized. If macOS blocks the app, check the source and verify the Release checksum. See [Apple’s guidance](https://support.apple.com/en-us/102445).
-- **Linux x86-64** · Extract the archive and run ./SkyTiles from the extracted SkyTiles folder. The package is built on Ubuntu 22.04. It needs a desktop session and browser. The file picker uses X11 or XWayland. You can also enter a full folder path manually.
+- **Linux x86-64** · Extract the archive and run `./SkyTiles` from the extracted SkyTiles folder. To launch from your application menu with the SkyTiles icon, run `./install-desktop.sh`. The package is built on Ubuntu 22.04. It needs a desktop session and browser. The file picker uses X11 or XWayland. You can also enter a full folder path manually.
 
 SkyTiles opens in your default browser. Choose **Import Photos** to select photos or a folder. Use **Exit** in SkyTiles to stop the local service.
 

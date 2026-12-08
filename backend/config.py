@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
-APP_VERSION = "0.2.0"
+APP_VERSION = "0.2.1"
 
 
 def default_data_dir(root: Path, frozen: bool) -> Path:
